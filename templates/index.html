@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Каталог товаров</h2>
+<div class="row">
+    <aside class="col-md-3 mb-4">
+        <div class="list-group">
+            <a href="{{ url_for('index') }}"
+               class="list-group-item list-group-item-action {% if not current_category %}active{% endif %}">
+                Все категории
+            </a>
+            {% for cat in categories %}
+                <a href="{{ url_for('index', category=cat.id) }}"
+                   class="list-group-item list-group-item-action {% if current_category == cat.id %}active{% endif %}">
+                    {{ cat.name }}
+                </a>
+            {% endfor %}
+        </div>
+    </aside>
+    <main class="col-md-9">
+        <form class="d-flex mb-4" method="get">
+            <input class="form-control me-2" type="search" name="q"
+                   placeholder="Поиск по названию..." value="{{ search }}">
+            <button class="btn btn-primary" type="submit">Найти</button>
+        </form>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for product in products %}
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="text-muted mb-1">{{ product.category.name }}</p>
+                            <h4 class="text-primary">{{ "%.0f"|format(product.price) }} ₽</h4>
+                            <p class="small text-secondary">В наличии: {{ product.stock }} шт.</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            {% if product.stock > 0 %}
+                                <a href="{{ url_for('add_to_cart', product_id=product.id) }}"
+                                   class="btn btn-success w-100">В корзину</a>
+                            {% else %}
+                                <button class="btn btn-secondary w-100" disabled>Нет в наличии</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">Товары не найдены.</p>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}

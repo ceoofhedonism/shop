@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Корзина</h2>
+{% if items %}
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th></tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ "%.2f"|format(item.product.price) }} ₽</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ "%.2f"|format(item.subtotal) }} ₽</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h4 class="text-end">Итого: {{ "%.2f"|format(total) }} ₽</h4>
+<form method="post" action="{{ url_for('checkout') }}" class="mt-4">
+    <div class="mb-3">
+        <label class="form-label">Имя покупателя</label>
+        <input type="text" name="customer_name" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg">Оформить продажу</button>
+</form>
+{% else %}
+<p class="text-muted">Корзина пуста.</p>
+{% endif %}
+{% endblock %}

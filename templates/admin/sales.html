@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>История продаж</h2>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Дата</th><th>Покупатель</th><th>Сумма</th><th>Состав</th></tr></thead>
+    <tbody>
+    {% for sale in sales %}
+        <tr>
+            <td>{{ sale.id }}</td>
+            <td>{{ sale.created_at.strftime("%d.%m.%Y %H:%M") }}</td>
+            <td>{{ sale.customer_name }}</td>
+            <td>{{ "%.2f"|format(sale.total) }} ₽</td>
+            <td>
+                {% for item in sale.items %}
+                    {{ item.product.name }} × {{ item.quantity }}<br>
+                {% endfor %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5" class="text-muted">Продаж пока нет.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
